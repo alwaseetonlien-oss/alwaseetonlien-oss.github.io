@@ -1,0 +1,27 @@
+{
+  "name": "وكالة الوسيط أونلاين للسفريات والسياحة والخدمات العامة",
+  "short_name": "الوسيط أونلاين",
+  "description": "منصة وكالة الوسيط أونلاين منذ عام 2000 — 9 أدلة مراجعة للفحص المهني، اختبار سريع، وتخليص التأشيرات وحجوزات الطيران والباصات وفحص بصمات المرحّلين.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#063B2D",
+  "background_color": "#F4F9F7",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

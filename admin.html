@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#063B2D" />
+  <title>لوحة التحكم التنفيذية | وكالة الوسيط أونلاين</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+  <!-- PIN Lock Screen -->
+  <div class="pin-gate" id="pinGate">
+    <div class="pin-card">
+      <div class="pin-logo-wrap">
+        <img src="assets/logo.png" alt="شعار وكالة الوسيط أونلاين" />
+      </div>
+      <span class="pin-badge">بوابة الإدارة الآمنة</span>
+      <h1>لوحة تحكم المنصة</h1>
+      <p>أدخل رمز الحماية لإدارة الأقسام، أزرار الواجهة، الخدمات، الموظفين، والملفات.</p>
+      <div class="pin-field-wrap">
+        <input type="password" id="pinInput" class="pin-input" maxlength="12" inputmode="numeric" placeholder="••••" autocomplete="off" aria-label="رمز الحماية" />
+      </div>
+      <button type="button" class="btn btn-gold btn-block" id="pinSubmitBtn">دخول لوحة التحكم</button>
+      <div class="pin-error" id="pinError" role="alert"></div>
+      <div class="pin-hint">الرمز الافتراضي: <strong>1234</strong> — يمكنك تغييره من تبويب الإعدادات</div>
+      <div class="pin-back-wrap">
+        <a href="index.html" class="pin-back-link">العودة إلى واجهة الموقع الرئيسية</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Application -->
+  <div id="adminApp" class="admin-app-shell" style="display:none;">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div class="admin-brand">
+          <div class="admin-brand-logo">
+            <img src="assets/logo.png" alt="وكالة الوسيط أونلاين" />
+          </div>
+          <div>
+            <h1>لوحة التحكم التنفيذية</h1>
+            <small>وكالة الوسيط أونلاين — تحكم مركزي متزامن</small>
+          </div>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="btn btn-gold" id="saveLocalBtn">حفظ محلي</button>
+          <button type="button" class="btn btn-teal" id="previewSiteBtn">معاينة الموقع</button>
+          <button type="button" class="btn btn-outline-light" id="downloadJsonBtn">تصدير data.json</button>
+          <button type="button" class="btn btn-outline-light" id="downloadJsBtn">تصدير default-data.js</button>
+          <button type="button" class="btn btn-outline-light" id="jumpPublishBtn">نشر على GitHub</button>
+          <label class="btn btn-outline-light admin-file-btn">
+            استيراد JSON
+            <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+          </label>
+          <button type="button" class="btn btn-outline-light" id="resetDraftBtn">استعادة الافتراضي</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Data Mode Status Bar -->
+    <div class="admin-status-bar" id="adminStatusBar">
+      <div class="container admin-status-inner">
+        <span class="status-pill" id="adminStatusPill">
+          <span class="status-dot"></span>
+          <span id="adminStatusText">جاري فحص مصدر البيانات...</span>
+        </span>
+        <span class="status-meta" id="adminStatusMeta">جميع التعديلات تُحفظ محلياً وتنعكس فوراً في المعاينة</span>
+      </div>
+    </div>
+
+    <main class="container admin-main">
+      <!-- Navigation Tabs -->
+      <div class="admin-tabs-wrap">
+        <div class="admin-tabs" id="adminTabs" role="tablist">
+          <button type="button" class="admin-tab active" data-tab="panel-theme">الألوان والتدرجات</button>
+          <button type="button" class="admin-tab" data-tab="panel-visibility">إظهار / إخفاء الأقسام</button>
+          <button type="button" class="admin-tab" data-tab="panel-herobtns">أزرار الواجهة</button>
+          <button type="button" class="admin-tab" data-tab="panel-team">فريق العمل</button>
+          <button type="button" class="admin-tab" data-tab="panel-services">الخدمات</button>
+          <button type="button" class="admin-tab" data-tab="panel-professions">المهن والملفات</button>
+          <button type="button" class="admin-tab" data-tab="panel-settings">الإعدادات والإعلان</button>
+          <button type="button" class="admin-tab" data-tab="panel-checklist">قائمة التجهيز</button>
+          <button type="button" class="admin-tab" data-tab="panel-faqs">الأسئلة الشائعة</button>
+          <button type="button" class="admin-tab" data-tab="panel-testimonials">آراء العملاء</button>
+          <button type="button" class="admin-tab" data-tab="panel-channels">القنوات الرسمية</button>
+          <button type="button" class="admin-tab" data-tab="panel-publish">باركود QR والنشر</button>
+        </div>
+      </div>
+
+      <!-- TAB 0: Theme, Colors & Luxury Gradients Studio -->
+      <section class="admin-panel active" id="panel-theme">
+        <div class="admin-panel-head">
+          <div>
+            <h2>استوديو الألوان والتدرجات والخلفيات</h2>
+            <p class="admin-panel-desc">اختر قالباً جاهزاً أو خصّص ألوان الهيرو والأزرار والتدرجات والخلفيات بحرية كاملة مع معاينة فورية.</p>
+          </div>
+          <button type="button" class="btn btn-outline-navy" id="resetThemeBtn">استعادة الأخضر الزمردي الافتراضي</button>
+        </div>
+
+        <div class="theme-live-preview" id="themeLivePreview">
+          <div>
+            <h3>معاينة فورية لهوية وكالة الوسيط أونلاين</h3>
+            <p>تتغير ألوان وتدرجات الموقع ولوحة التحكم لحظياً بمجرد التعديل أدناه.</p>
+          </div>
+          <button type="button" class="btn btn-emerald">زر رئيسي متدرج</button>
+        </div>
+
+        <h3 style="margin:0 0 10px;font-size:15px;">قوالب تدرجات فاخرة جاهزة (بضغطة زر)</h3>
+        <div class="theme-presets-grid" id="themePresetsGrid"></div>
+
+        <div class="admin-subdivider">
+          <h3>تخصيص يدوي كامل لكل لون وتدرج وخلفية</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="thHeroStart">بداية تدرج الهيرو والفوتر (غامق)</label>
+            <div class="color-picker-row">
+              <input type="color" id="thHeroStart" class="color-swatch-input" />
+              <input type="text" id="thHeroStartHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="thHeroMid">وسط تدرج الهيرو والهيدر</label>
+            <div class="color-picker-row">
+              <input type="color" id="thHeroMid" class="color-swatch-input" />
+              <input type="text" id="thHeroMidHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="thHeroEnd">نهاية تدرج الهيرو (مضيء)</label>
+            <div class="color-picker-row">
+              <input type="color" id="thHeroEnd" class="color-swatch-input" />
+              <input type="text" id="thHeroEndHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="thPrimaryStart">بداية تدرج الأزرار الرئيسية</label>
+            <div class="color-picker-row">
+              <input type="color" id="thPrimaryStart" class="color-swatch-input" />
+              <input type="text" id="thPrimaryStartHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="thPrimaryEnd">نهاية تدرج الأزرار الرئيسية</label>
+            <div class="color-picker-row">
+              <input type="color" id="thPrimaryEnd" class="color-swatch-input" />
+              <input type="text" id="thPrimaryEndHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="thAccent">لون اللمسات والحدود المميزة</label>
+            <div class="color-picker-row">
+              <input type="color" id="thAccent" class="color-swatch-input" />
+              <input type="text" id="thAccentHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="thPageBg">لون خلفية الموقع العامة</label>
+            <div class="color-picker-row">
+              <input type="color" id="thPageBg" class="color-swatch-input" />
+              <input type="text" id="thPageBgHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="thCardBg">لون خلفية البطاقات</label>
+            <div class="color-picker-row">
+              <input type="color" id="thCardBg" class="color-swatch-input" />
+              <input type="text" id="thCardBgHex" class="form-control" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label for="thAngle">زاوية التدرج اللوني: <strong id="thAngleVal">135°</strong></label>
+            <input type="range" id="thAngle" min="0" max="360" step="5" value="135" style="width:100%;accent-color:var(--primary-start);" />
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: Section Visibility Master Switches -->
+      <section class="admin-panel" id="panel-visibility">
+        <div class="admin-panel-head">
+          <div>
+            <h2>مفاتيح التحكم بإظهار وإخفاء الأقسام</h2>
+            <p class="admin-panel-desc">أوقف أي قسم أو فعّله بضغطة زر؛ تختفي الأقسام والروابط المعطّلة تلقائياً من الموقع والقائمة العلوية.</p>
+          </div>
+        </div>
+        <div class="switches-grid" id="visibilitySwitchesList"></div>
+      </section>
+
+      <!-- TAB 2: Hero Custom Buttons Builder -->
+      <section class="admin-panel" id="panel-herobtns">
+        <div class="admin-panel-head">
+          <div>
+            <h2>منشئ أزرار الواجهة الرئيسية</h2>
+            <p class="admin-panel-desc">أضف، رتّب، عطّل مؤقتاً، واربط كل زر بموظف متزامن أو رقم واتساب مخصص أو رابط أو نافذة المختصين.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addHeroBtn">+ إضافة زر جديد</button>
+        </div>
+        <div id="heroButtonsEditorList"></div>
+      </section>
+
+      <!-- TAB 3: Team & Numbers -->
+      <section class="admin-panel" id="panel-team">
+        <div class="admin-panel-head">
+          <div>
+            <h2>فريق العمل والأرقام (المصدر المركزي)</h2>
+            <p class="admin-panel-desc">أي تعديل على اسم أو رقم واتساب موظف هنا ينعكس تلقائياً وفورياً على جميع الأزرار والخدمات والمهن المرتبطة به.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addStaffBtn">+ إضافة مختص</button>
+        </div>
+        <div id="teamEditorList"></div>
+      </section>
+
+      <!-- TAB 4: Services -->
+      <section class="admin-panel" id="panel-services">
+        <div class="admin-panel-head">
+          <div>
+            <h2>إدارة خدمات الوكالة</h2>
+            <p class="admin-panel-desc">اربط كل خدمة بموظف متزامن أو برقم واتساب مستقل أو رابط، وتحكّم في إظهار بطاقة الموظف داخل الخدمة.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addServiceBtn">+ إضافة خدمة</button>
+        </div>
+        <div id="servicesEditorList"></div>
+      </section>
+
+      <!-- TAB 5: Professions & PDFs -->
+      <section class="admin-panel" id="panel-professions">
+        <div class="admin-panel-head">
+          <div>
+            <h2>إدارة المهن وملفات الـ PDF والاختبارات</h2>
+            <p class="admin-panel-desc">تستمد كل مهنة رقم الحجز حياً من المختص المرتبط بها، مع خيار تفعيل رقم مخصص بديل عند الحاجة.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addProfessionBtn">+ إضافة مهنة</button>
+        </div>
+        <div id="professionsEditorList"></div>
+      </section>
+
+      <!-- TAB 6: General Settings & Announcement -->
+      <section class="admin-panel" id="panel-settings">
+        <div class="admin-panel-head">
+          <div>
+            <h2>الإعدادات العامة والهوية وشريط الإعلانات</h2>
+            <p class="admin-panel-desc">تعديل نصوص الواجهة الرئيسية، الرقم الافتراضي الاحتياطي، التنويه الإلزامي، ورمز الدخول.</p>
+          </div>
+        </div>
+        <div class="form-grid" id="settingsFormGrid">
+          <div class="form-group">
+            <label for="setAgencyName">اسم الوكالة الكامل</label>
+            <input type="text" id="setAgencyName" class="form-control" />
+          </div>
+          <div class="form-group full-width">
+            <label for="setAddress">العنوان الرسمي للمكتب (يظهر في من نحن والفوتر وخرائط جوجل)</label>
+            <input type="text" id="setAddress" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setShortName">الاسم المختصر (للهيدر)</label>
+            <input type="text" id="setShortName" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setHeroBadge">شارة الواجهة العلوية</label>
+            <input type="text" id="setHeroBadge" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setHeroTitle">العنوان الرئيسي (Hero Title)</label>
+            <input type="text" id="setHeroTitle" class="form-control" />
+          </div>
+          <div class="form-group full-width">
+            <label for="setHeroSubtitle">الوصف التمهيدي أسفل العنوان</label>
+            <textarea id="setHeroSubtitle" class="form-control"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label for="setTrustItems">عناصر شريط الثقة (افصل بينها بفاصلة ,)</label>
+            <input type="text" id="setTrustItems" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setDefaultWA">رقم الواتساب الافتراضي الاحتياطي (بالمفتاح الدولي)</label>
+            <input type="text" id="setDefaultWA" class="form-control" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="setBookingMode">سلوك زر الحجز الرئيسي في الهيدر</label>
+            <select id="setBookingMode" class="form-control">
+              <option value="modal">فتح نافذة اختيار المختص المناسب</option>
+              <option value="direct">فتح واتساب الافتراضي مباشرة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="setModalTitle">عنوان نافذة اختيار المختص</label>
+            <input type="text" id="setModalTitle" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setModalSubtitle">وصف نافذة اختيار المختص</label>
+            <input type="text" id="setModalSubtitle" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setAdminPin">رمز الحماية للوحة التحكم (PIN)</label>
+            <input type="text" id="setAdminPin" class="form-control" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label for="setAboutBadge">شارة قسم من نحن</label>
+            <input type="text" id="setAboutBadge" class="form-control" />
+          </div>
+          <div class="form-group full-width">
+            <label for="setAboutTitle">عنوان قسم من نحن</label>
+            <input type="text" id="setAboutTitle" class="form-control" />
+          </div>
+          <div class="form-group full-width">
+            <label for="setAboutText">نص التعريف بالوكالة (من نحن)</label>
+            <textarea id="setAboutText" class="form-control form-textarea-lg"></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label for="setFooterAbout">وصف الفوتر المختصر</label>
+            <input type="text" id="setFooterAbout" class="form-control" />
+          </div>
+          <div class="form-group full-width">
+            <label for="setDisclaimer">نص التنويه الإلزامي في الفوتر</label>
+            <textarea id="setDisclaimer" class="form-control"></textarea>
+          </div>
+        </div>
+
+        <div class="admin-subdivider">
+          <h3>شريط الإعلانات العاجلة (Announcement Bar)</h3>
+        </div>
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label class="toggle-label" id="annEnabledWrap">
+              <input type="checkbox" id="setAnnEnabled" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-text">تفعيل شريط الإعلانات أعلى الموقع</span>
+            </label>
+          </div>
+          <div class="form-group full-width">
+            <label for="setAnnText">نص الإعلان العاجل</label>
+            <input type="text" id="setAnnText" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setAnnLinkText">نص زر الإعلان</label>
+            <input type="text" id="setAnnLinkText" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="setAnnLinkUrl">رابط زر الإعلان (#booking أو رابط خارجي)</label>
+            <input type="text" id="setAnnLinkUrl" class="form-control" dir="ltr" />
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: Checklist -->
+      <section class="admin-panel" id="panel-checklist">
+        <div class="admin-panel-head">
+          <div>
+            <h2>قائمة التجهيز قبل الحجز</h2>
+            <p class="admin-panel-desc">هذا القسم مخفي افتراضياً في الموقع؛ يمكنك تفعيله متى شئت من تبويب «إظهار / إخفاء الأقسام».</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addChecklistBtn">+ إضافة بند</button>
+        </div>
+        <div id="checklistEditorList"></div>
+      </section>
+
+      <!-- TAB 8: FAQs -->
+      <section class="admin-panel" id="panel-faqs">
+        <div class="admin-panel-head">
+          <div>
+            <h2>الأسئلة الشائعة</h2>
+            <p class="admin-panel-desc">أضف أو عطّل الأسئلة التي تساعد عملاءك قبل التواصل.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addFaqBtn">+ إضافة سؤال</button>
+        </div>
+        <div id="faqsEditorList"></div>
+      </section>
+
+      <!-- TAB 9: Testimonials -->
+      <section class="admin-panel" id="panel-testimonials">
+        <div class="admin-panel-head">
+          <div>
+            <h2>آراء وتجارب العملاء</h2>
+            <p class="admin-panel-desc">إدارة الشهادات المعروضة في الصفحة الرئيسية.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addTestimonialBtn">+ إضافة رأي</button>
+        </div>
+        <div id="testimonialsEditorList"></div>
+      </section>
+
+      <!-- TAB 10: Official Channels -->
+      <section class="admin-panel" id="panel-channels">
+        <div class="admin-panel-head">
+          <div>
+            <h2>القنوات والروابط الرسمية</h2>
+            <p class="admin-panel-desc">تحديث وتفعيل أو إخفاء روابط واتساب، فيسبوك، إنستغرام، تيليجرام وغيرها.</p>
+          </div>
+          <button type="button" class="btn btn-gold" id="addChannelBtn">+ إضافة قناة</button>
+        </div>
+        <div id="channelsEditorList"></div>
+      </section>
+
+      <!-- TAB 11: QR Code & GitHub Direct Publish -->
+      <section class="admin-panel" id="panel-publish">
+        <div class="admin-panel-head">
+          <div>
+            <h2>مولّد باركود QR للطباعة (يعمل أوفلاين)</h2>
+            <p class="admin-panel-desc">أنشئ باركود عالي الدقة لرابط موقعك وحمّله كصورة PNG أو اطبعه مباشرة للمكتب.</p>
+          </div>
+        </div>
+        <div class="qr-box">
+          <div>
+            <div class="form-group" style="margin-bottom:12px;">
+              <label for="qrUrlInput">رابط الموقع المراد تحويله إلى باركود</label>
+              <input type="text" id="qrUrlInput" class="form-control" dir="ltr" placeholder="https://username.github.io/alwaseet-platform/" />
+            </div>
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="qrCaptionInput">عنوان يُطبع أسفل الباركود</label>
+              <input type="text" id="qrCaptionInput" class="form-control" value="امسح الكود لتحميل أدلة الفحص المهني — وكالة الوسيط أونلاين" />
+            </div>
+            <div class="admin-btn-row">
+              <button type="button" class="btn btn-navy" id="generateQrBtn">توليد الباركود</button>
+              <button type="button" class="btn btn-teal" id="downloadQrBtn">تحميل صورة PNG</button>
+              <button type="button" class="btn btn-outline-navy" id="printQrBtn">طباعة الباركود</button>
+            </div>
+          </div>
+          <div class="qr-canvas-wrap">
+            <canvas id="qrCanvas" width="260" height="260"></canvas>
+            <small id="qrPreviewCaption" class="qr-caption"></small>
+          </div>
+        </div>
+
+        <div class="admin-subdivider">
+          <h3>النشر المباشر على GitHub Pages (تحديث data.json + default-data.js معاً)</h3>
+        </div>
+        <p class="admin-panel-desc" style="margin-bottom:14px;">
+          حدّث ملفّي <code>data.json</code> و <code>js/default-data.js</code> مباشرة في مستودعك بضغطة زر واحدة من الجوال أو اللابتوب. (تُحفظ إعدادات الربط محلياً في متصفحك فقط).
+        </p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ghOwner">اسم المستخدم على GitHub (Owner)</label>
+            <input type="text" id="ghOwner" class="form-control" dir="ltr" placeholder="alwaseet-online" />
+          </div>
+          <div class="form-group">
+            <label for="ghRepo">اسم المستودع (Repository)</label>
+            <input type="text" id="ghRepo" class="form-control" dir="ltr" placeholder="alwaseet-platform" />
+          </div>
+          <div class="form-group">
+            <label for="ghBranch">الفرع (Branch)</label>
+            <input type="text" id="ghBranch" class="form-control" dir="ltr" value="main" />
+          </div>
+          <div class="form-group">
+            <label for="ghPath">مسار ملف البيانات</label>
+            <input type="text" id="ghPath" class="form-control" dir="ltr" value="data.json" />
+          </div>
+          <div class="form-group full-width">
+            <label for="ghToken">رمز الوصول الشخصي (GitHub Personal Access Token — Contents: Write)</label>
+            <input type="password" id="ghToken" class="form-control" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+          </div>
+        </div>
+        <div class="admin-btn-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-gold" id="publishGithubBtn">نشر التعديلات الآن على GitHub</button>
+          <button type="button" class="btn btn-outline-navy" id="saveGithubCfgBtn">حفظ إعدادات الربط محلياً</button>
+        </div>
+        <div id="ghPublishStatus" class="gh-publish-status"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
+  <script src="js/default-data.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

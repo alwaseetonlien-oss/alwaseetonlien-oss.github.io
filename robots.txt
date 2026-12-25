@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# بعد النشر على GitHub Pages أو الدومين الخاص، أزل علامة # واستبدل الرابط برابط موقعك الكامل:
+# Sitemap: https://your-username.github.io/alwaseet-platform/sitemap.xml
